@@ -1,0 +1,2582 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <title>Ni Un Billete Más Ni Uno Menos — Cenizas de Fortuna</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=VT323&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-dark: #090a0f;
+      --bg-panel: #121520;
+      --bg-card: #191e2e;
+      --bg-card-hover: #22293e;
+      --border-pixel: #2e3752;
+      --accent-ember: #ff5a36;
+      --accent-gold: #fbbf24;
+      --accent-anti: #38bdf8;
+      --accent-xmas: #22c55e;
+      --text-main: #f3f4f6;
+      --text-dim: #9ca3af;
+      --danger: #ef4444;
+      --success: #22c55e;
+    }
+
+    * {
+      box-sizing: border-box;
+      user-select: none;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100vw;
+      height: 100dvh;
+      overflow: hidden;
+      background-color: var(--bg-dark);
+      color: var(--text-main);
+      font-family: 'VT323', monospace;
+      font-size: 17px;
+      line-height: 1.15;
+    }
+
+    .pixel-font {
+      font-family: 'Press Start 2P', monospace;
+    }
+
+    /* Interfaz limpia y compacta de index_5.html ajustada a la escala actual */
+    .game-landscape {
+      width: 100vw;
+      height: 100dvh;
+      display: grid;
+      grid-template-columns: 55% 45%;
+      overflow: hidden;
+      position: relative;
+      background: radial-gradient(circle at 30% 42%, #1d1624 0%, #0d0f17 68%, #07080c 100%);
+    }
+
+    @media (max-width: 760px) {
+      .game-landscape {
+        grid-template-columns: 1fr;
+        grid-template-rows: 1.12fr 0.88fr;
+      }
+      .left-arena {
+        border-right: none !important;
+        border-bottom: 2px solid var(--border-pixel);
+      }
+    }
+
+    .left-arena {
+      display: flex;
+      flex-direction: column;
+      height: 100%;
+      padding: 6px 8px;
+      gap: 5px;
+      border-right: 2px solid var(--border-pixel);
+      min-width: 0;
+      min-height: 0;
+      position: relative;
+    }
+
+    .top-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      flex-shrink: 0;
+      flex-wrap: wrap;
+    }
+
+    .title-group {
+      display: flex;
+      flex-direction: column;
+      gap: 1px;
+      min-width: 0;
+    }
+
+    .game-title {
+      font-family: 'Press Start 2P', monospace;
+      font-size: clamp(9px, 1.2vw, 13px);
+      color: var(--accent-gold);
+      text-shadow: 2px 2px 0 #000;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .track-badge {
+      font-size: 12px;
+      color: #cbd5e1;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      max-width: 280px;
+    }
+
+    .top-actions {
+      display: flex;
+      gap: 4px;
+      flex-wrap: wrap;
+      flex-shrink: 0;
+    }
+
+    .btn-pixel {
+      font-family: 'VT323', monospace;
+      font-size: 14px;
+      background: var(--bg-card);
+      color: var(--text-main);
+      border: 2px solid var(--border-pixel);
+      padding: 2px 7px;
+      cursor: pointer;
+      box-shadow: 0 2px 0 #050608;
+      transition: transform 0.05s ease, background 0.1s ease, border-color 0.1s ease;
+      display: inline-flex;
+      align-items: center;
+      gap: 3px;
+      white-space: nowrap;
+    }
+
+    .btn-pixel:hover:not(:disabled) {
+      background: var(--bg-card-hover);
+      border-color: #4b5a85;
+    }
+
+    .btn-pixel:active:not(:disabled) {
+      transform: translateY(1px);
+      box-shadow: none;
+    }
+
+    .btn-pixel.active {
+      border-color: var(--success);
+      color: #86efac;
+    }
+
+    .btn-danger {
+      border-color: #7f1d1d;
+      color: #fca5a5;
+    }
+
+    .stats-strip {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 5px;
+      flex-shrink: 0;
+    }
+
+    .stat-box {
+      background: rgba(18, 21, 32, 0.92);
+      border: 2px solid var(--border-pixel);
+      padding: 3px 6px;
+      min-width: 0;
+    }
+
+    .stat-label {
+      font-size: 11px;
+      color: var(--text-dim);
+      text-transform: uppercase;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .money-val {
+      font-family: 'Press Start 2P', monospace;
+      font-size: clamp(8.5px, 1.05vw, 11.5px);
+      color: #86efac;
+      margin-top: 2px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .rem-val {
+      font-family: 'Press Start 2P', monospace;
+      font-size: clamp(8.5px, 1.05vw, 11.5px);
+      color: var(--accent-gold);
+      margin-top: 2px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .anti-val {
+      font-family: 'Press Start 2P', monospace;
+      font-size: clamp(8.5px, 1.05vw, 11.5px);
+      color: var(--accent-anti);
+      margin-top: 2px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .sub-rates {
+      font-size: 12px;
+      color: #cbd5e1;
+      margin-top: 1px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .progress-wrap {
+      flex-shrink: 0;
+    }
+
+    .progress-bar-bg {
+      width: 100%;
+      height: 10px;
+      background: #0a0c12;
+      border: 2px solid var(--border-pixel);
+      overflow: hidden;
+    }
+
+    .progress-bar-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, #dc2626, #f97316, #fbbf24);
+      transition: width 0.1s linear;
+    }
+
+    .progress-meta {
+      display: flex;
+      justify-content: space-between;
+      font-size: 12px;
+      color: var(--text-dim);
+      margin-top: 2px;
+    }
+
+    .xmas-banner {
+      display: none;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      background: rgba(20, 83, 45, 0.45);
+      border: 2px solid var(--accent-xmas);
+      padding: 2px 7px;
+      flex-shrink: 0;
+      font-size: 13px;
+    }
+
+    .xmas-banner.active {
+      display: flex;
+    }
+
+    .xmas-text {
+      color: #dcfce7;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .xmas-right {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      flex-shrink: 0;
+    }
+
+    .canvas-stage {
+      flex: 1;
+      min-height: 0;
+      position: relative;
+      border: 2px solid var(--border-pixel);
+      background: #0c0e16;
+      overflow: hidden;
+    }
+
+    #gameCanvas {
+      width: 100%;
+      height: 100%;
+      display: block;
+      cursor: crosshair;
+      image-rendering: pixelated;
+      touch-action: none;
+    }
+
+    .voice-strip {
+      position: absolute;
+      top: 5px;
+      left: 6px;
+      right: 6px;
+      background: rgba(11, 14, 22, 0.9);
+      border: 1px solid rgba(251, 191, 36, 0.65);
+      padding: 3px 7px;
+      font-size: 13px;
+      color: #fef3c7;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      z-index: 6;
+      pointer-events: none;
+    }
+
+    .voice-tag {
+      background: var(--accent-gold);
+      color: #090a0f;
+      font-family: 'Press Start 2P', monospace;
+      font-size: 7px;
+      padding: 2px 4px;
+      flex-shrink: 0;
+    }
+
+    .voice-msg {
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .tap-hint {
+      position: absolute;
+      bottom: 4px;
+      left: 50%;
+      transform: translateX(-50%);
+      font-size: 12px;
+      color: rgba(243, 244, 246, 0.72);
+      background: rgba(9, 10, 15, 0.75);
+      padding: 1px 7px;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      pointer-events: none;
+      white-space: nowrap;
+      z-index: 5;
+    }
+
+    .unlock-toast {
+      position: absolute;
+      top: 30px;
+      left: 8px;
+      right: 8px;
+      z-index: 20;
+      background: rgba(20, 25, 42, 0.97);
+      border: 2px solid var(--accent-gold);
+      box-shadow: 0 3px 0 #050608;
+      padding: 4px 8px;
+      display: none;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      cursor: pointer;
+    }
+
+    .unlock-toast.visible {
+      display: flex;
+    }
+
+    .toast-body {
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+    }
+
+    .toast-kicker {
+      font-family: 'Press Start 2P', monospace;
+      font-size: 7px;
+      color: var(--accent-gold);
+    }
+
+    .toast-title {
+      font-size: 14px;
+      color: var(--text-main);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .toast-close {
+      background: transparent;
+      border: 1px solid var(--border-pixel);
+      color: var(--text-dim);
+      font-family: 'VT323', monospace;
+      font-size: 14px;
+      padding: 0 5px;
+      cursor: pointer;
+    }
+
+    .abilities-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 5px;
+      flex-shrink: 0;
+    }
+
+    .ability-card {
+      background: var(--bg-panel);
+      border: 2px solid var(--border-pixel);
+      padding: 3px 6px;
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      min-width: 0;
+    }
+
+    .ability-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 4px;
+    }
+
+    .ability-name {
+      font-family: 'Press Start 2P', monospace;
+      font-size: 7.5px;
+      color: var(--accent-gold);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .ability-status {
+      font-size: 12px;
+      color: #cbd5e1;
+      white-space: nowrap;
+    }
+
+    .ability-btn {
+      font-family: 'VT323', monospace;
+      font-size: 14px;
+      width: 100%;
+      padding: 1px 5px;
+      background: #232b45;
+      color: var(--text-main);
+      border: 1.5px solid #475569;
+      cursor: pointer;
+    }
+
+    .ability-btn.ready {
+      background: #3b1d14;
+      border-color: var(--accent-ember);
+      color: #fed7aa;
+    }
+
+    .ability-btn.active-buff {
+      background: #14532d;
+      border-color: var(--success);
+      color: #bbf7d0;
+    }
+
+    .ability-btn:disabled {
+      opacity: 0.55;
+      cursor: not-allowed;
+    }
+
+    /* Columna Derecha: Tienda y Mejoras */
+    .right-shop {
+      display: flex;
+      flex-direction: column;
+      height: 100%;
+      padding: 6px 8px;
+      gap: 5px;
+      background: rgba(14, 17, 26, 0.96);
+      min-width: 0;
+      min-height: 0;
+      overflow: hidden;
+    }
+
+    .tabs-bar {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 5px;
+      flex-shrink: 0;
+    }
+
+    .tab-btn {
+      font-family: 'Press Start 2P', monospace;
+      font-size: 8px;
+      padding: 6px 5px;
+      background: var(--bg-card);
+      color: var(--text-dim);
+      border: 2px solid var(--border-pixel);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+    }
+
+    .tab-btn.active {
+      background: #252c44;
+      color: var(--text-main);
+      border-color: var(--accent-ember);
+    }
+
+    .badge-pill {
+      font-family: 'VT323', monospace;
+      font-size: 13px;
+      background: var(--accent-gold);
+      color: #111827;
+      padding: 0 4px;
+      font-weight: bold;
+      display: none;
+    }
+
+    .badge-pill.show {
+      display: inline-block;
+    }
+
+    .shop-meta-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      flex-shrink: 0;
+      font-size: 13px;
+      color: #cbd5e1;
+    }
+
+    .tier-filters {
+      display: flex;
+      gap: 3px;
+      flex-wrap: wrap;
+      flex-shrink: 0;
+    }
+
+    .tier-btn {
+      font-family: 'VT323', monospace;
+      font-size: 14px;
+      padding: 1px 6px;
+      background: var(--bg-card);
+      color: var(--text-dim);
+      border: 1.5px solid var(--border-pixel);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 2px;
+    }
+
+    .tier-btn.active {
+      background: #29324e;
+      color: var(--text-main);
+      border-color: var(--accent-anti);
+    }
+
+    .tier-dot {
+      font-size: 11px;
+      background: var(--accent-gold);
+      color: #090a0f;
+      padding: 0 3px;
+      display: none;
+    }
+
+    .tier-dot.show {
+      display: inline-block;
+    }
+
+    .shop-scroll {
+      flex: 1;
+      min-height: 0;
+      overflow-y: auto;
+      padding-right: 2px;
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    .item-card {
+      background: var(--bg-card);
+      border: 2px solid var(--border-pixel);
+      padding: 5px 7px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+    }
+
+    .item-card.can-afford {
+      border-color: #4f7cac;
+    }
+
+    .item-card.highlight-pulse {
+      border-color: var(--accent-gold) !important;
+      background: #272d44;
+    }
+
+    .item-info {
+      display: flex;
+      flex-direction: column;
+      gap: 1px;
+      min-width: 0;
+    }
+
+    .item-top-line {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      flex-wrap: wrap;
+    }
+
+    .item-name {
+      font-size: 16px;
+      color: var(--text-main);
+      font-weight: bold;
+    }
+
+    .item-tag {
+      font-size: 11px;
+      padding: 0 4px;
+      border: 1px solid #475569;
+      color: #cbd5e1;
+      background: #101420;
+    }
+
+    .item-desc {
+      font-size: 13px;
+      color: var(--text-dim);
+    }
+
+    .item-stats {
+      font-size: 13px;
+      color: #93c5fd;
+    }
+
+    .buy-btn {
+      font-family: 'VT323', monospace;
+      font-size: 15px;
+      line-height: 1.05;
+      padding: 4px 7px;
+      background: #172554;
+      color: #e0f2fe;
+      border: 2px solid var(--accent-anti);
+      cursor: pointer;
+      flex-shrink: 0;
+      min-width: 92px;
+      text-align: center;
+    }
+
+    .buy-btn:disabled {
+      background: #121520;
+      border-color: #272e44;
+      color: #6b7280;
+      cursor: not-allowed;
+    }
+
+    /* Modales */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 80;
+      background: rgba(5, 6, 10, 0.88);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 12px;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-box {
+      width: 100%;
+      max-width: 500px;
+      max-height: 90dvh;
+      overflow-y: auto;
+      background: var(--bg-panel);
+      border: 2px solid var(--accent-ember);
+      padding: 12px 14px;
+      box-shadow: 0 5px 0 #040508;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .modal-header {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .modal-title {
+      font-family: 'Press Start 2P', monospace;
+      font-size: 10px;
+      color: var(--accent-gold);
+      line-height: 1.4;
+    }
+
+    .intro-story-text {
+      font-size: 17px;
+      line-height: 1.25;
+      color: #f3f4f6;
+      background: #0c0f18;
+      border: 2px solid var(--border-pixel);
+      padding: 8px 10px;
+      min-height: 64px;
+    }
+
+    .modal-actions {
+      display: flex;
+      justify-content: flex-end;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .setting-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      background: var(--bg-card);
+      border: 2px solid var(--border-pixel);
+      padding: 6px 8px;
+    }
+
+    .setting-label {
+      font-size: 16px;
+      color: var(--text-main);
+    }
+
+    .setting-sub {
+      font-size: 13px;
+      color: var(--text-dim);
+    }
+
+    .toggle-btn {
+      font-family: 'Press Start 2P', monospace;
+      font-size: 8px;
+      padding: 5px 8px;
+      border: 2px solid var(--border-pixel);
+      cursor: pointer;
+      min-width: 58px;
+    }
+
+    .toggle-btn.on {
+      background: #14532d;
+      border-color: var(--success);
+      color: #dcfce7;
+    }
+
+    .toggle-btn.off {
+      background: #27272a;
+      border-color: #52525b;
+      color: #a1a1aa;
+    }
+
+    /* Overlay Cinemática + Créditos con la misma estética compacta */
+    .finale-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 95;
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      padding: 10px 14px;
+      background: radial-gradient(circle at 50% 35%, #23172b 0%, #0b0d15 72%, #050609 100%);
+      overflow: hidden;
+    }
+
+    .finale-overlay.open {
+      display: flex;
+    }
+
+    .cinema-box {
+      width: 100%;
+      max-width: 780px;
+      flex: 1;
+      min-height: 150px;
+      background: rgba(18, 21, 32, 0.95);
+      border: 2px solid var(--accent-gold);
+      padding: 8px 12px;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    .cinema-box.compact-for-credits {
+      flex: 0 0 auto;
+      min-height: 0;
+    }
+
+    .cinema-act {
+      font-family: 'Press Start 2P', monospace;
+      font-size: 8px;
+      color: var(--accent-ember);
+      flex-shrink: 0;
+    }
+
+    .cinema-canvas {
+      width: 100%;
+      flex: 1;
+      min-height: 92px;
+      display: block;
+      background: #090b12;
+      border: 1px solid var(--border-pixel);
+      image-rendering: pixelated;
+    }
+
+    .cinema-box.compact-for-credits .cinema-canvas {
+      flex: 0 0 74px;
+      height: 74px;
+      min-height: 74px;
+    }
+
+    .cinema-dialogue {
+      font-size: 15px;
+      color: #fef3c7;
+      background: rgba(9, 12, 20, 0.85);
+      border: 1px solid rgba(251, 191, 36, 0.35);
+      padding: 3px 8px;
+      flex-shrink: 0;
+    }
+
+    .cinema-caption {
+      font-size: 16px;
+      color: var(--accent-gold);
+      min-height: 20px;
+      flex-shrink: 0;
+    }
+
+    .credits-box {
+      display: none;
+      position: relative;
+      flex: 1;
+      min-height: 0;
+      width: 100%;
+      max-width: 780px;
+      margin: 8px 0;
+      overflow: hidden;
+      background: rgba(12, 15, 24, 0.94);
+      border: 2px solid var(--border-pixel);
+    }
+
+    .credits-box.visible {
+      display: block;
+    }
+
+    .credits-roll {
+      position: absolute;
+      left: 0;
+      right: 0;
+      top: 100%;
+      padding: 12px 16px 90px;
+      text-align: center;
+      animation: rollCreditsClean 36s linear forwards;
+    }
+
+    @keyframes rollCreditsClean {
+      0% { transform: translateY(0); }
+      100% { transform: translateY(-165%); }
+    }
+
+    .credits-heading {
+      font-family: 'Press Start 2P', monospace;
+      font-size: 8px;
+      color: var(--accent-anti);
+      margin: 14px 0 6px;
+      letter-spacing: 1px;
+    }
+
+    .collab-hero {
+      margin: 10px auto 14px;
+      padding: 10px 12px;
+      border: 2px solid var(--accent-gold);
+      background: rgba(251, 191, 36, 0.1);
+    }
+
+    .collab-hero-text {
+      font-family: 'Press Start 2P', monospace;
+      font-size: clamp(11px, 2vw, 17px);
+      line-height: 1.45;
+      color: var(--accent-gold);
+      text-shadow: 2px 2px 0 #000;
+    }
+
+    .drama-text {
+      max-width: 580px;
+      margin: 0 auto 8px;
+      font-size: 16px;
+      line-height: 1.25;
+      color: #f3f4f6;
+    }
+
+    .drama-text.accent {
+      color: #fca5a5;
+    }
+
+    .credit-line {
+      font-size: 15px;
+      color: #cbd5e1;
+      margin: 3px 0;
+    }
+
+    .finale-footer {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+  </style>
+</head>
+<body>
+  <main class="game-landscape" id="gameRoot">
+    <!-- Columna Izquierda -->
+    <section class="left-arena">
+      <div class="top-bar">
+        <div class="title-group">
+          <div class="game-title">🔥 NI UN BILLETE MÁS NI UNO MENOS</div>
+          <div class="track-badge" id="trackIndicator">🎵 Pista: Cargando...</div>
+        </div>
+        <div class="top-actions">
+          <button class="btn-pixel" id="openSettingsBtn">⚙️ Ajustes</button>
+          <button class="btn-pixel btn-danger" id="openResetBtn">↺ Reiniciar</button>
+        </div>
+      </div>
+
+      <div class="stats-strip">
+        <div class="stat-box">
+          <div class="stat-label">Destruido</div>
+          <div class="money-val" id="moneyDestroyedText">$0</div>
+          <div class="sub-rates">DPS: <span id="dpsText">$0/s</span> · Clic: <span id="clickPowerText">$1</span></div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-label">Falta ($1,000,000,000)</div>
+          <div class="rem-val" id="moneyRemainingText">$1,000,000,000</div>
+          <div class="sub-rates">Precisión $1: <span id="precisionBadge">OFF</span></div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-label">Anti-Dinero (Ø)</div>
+          <div class="anti-val" id="antiMoneyText">0 Ø</div>
+          <div class="sub-rates">Ratio Ø: <span id="ratioText">100%</span></div>
+        </div>
+      </div>
+
+      <div class="progress-wrap">
+        <div class="progress-bar-bg">
+          <div class="progress-bar-fill" id="progressFill"></div>
+        </div>
+        <div class="progress-meta">
+          <span id="progressPctText">0.000000% destruido</span>
+          <span id="candyBoostText"></span>
+        </div>
+      </div>
+
+      <div class="xmas-banner" id="xmasBanner">
+        <div class="xmas-text">🎄 NOCHE DE BASTONES: ¡Nieve y bastones de caramelo!</div>
+        <div class="xmas-right">
+          <span>🍬 <strong id="candyCountText">0</strong></span>
+          <button class="btn-pixel" id="eatCandyBtn" style="border-color:#fb7185;color:#fecdd3;">Comer bastón (+Vel)</button>
+        </div>
+      </div>
+
+      <div class="canvas-stage" id="canvasStage">
+        <div class="voice-strip">
+          <span class="voice-tag" id="voiceRole">AUDITOR</span>
+          <span class="voice-msg" id="voiceMsg">Cada billete roto suma Anti-Dinero (Ø) hasta completar el billón.</span>
+        </div>
+
+        <div class="unlock-toast" id="unlockToast" role="button" tabindex="0">
+          <div class="toast-body">
+            <div class="toast-kicker">✨ NUEVA HERRAMIENTA DISPONIBLE</div>
+            <div class="toast-title" id="unlockToastTitle">Herramienta lista para desbloquear</div>
+          </div>
+          <button class="toast-close" id="closeToastBtn" aria-label="Cerrar aviso">✕</button>
+        </div>
+
+        <canvas id="gameCanvas"></canvas>
+        <div class="tap-hint">Toca o haz clic sobre la pila de billetes</div>
+      </div>
+
+      <div class="abilities-row">
+        <div class="ability-card">
+          <div class="ability-top">
+            <span class="ability-name">⚡ FURIA x2</span>
+            <span class="ability-status" id="furiaStatus">Lista</span>
+          </div>
+          <button class="ability-btn ready" id="furiaBtn">Activar Furia x2 (15s · CD 5m)</button>
+        </div>
+        <div class="ability-card">
+          <div class="ability-top">
+            <span class="ability-name">🎯 GOLPE $1 / TORMENTA</span>
+            <span class="ability-status" id="tormentaStatus">Lista</span>
+          </div>
+          <div style="display:flex;gap:4px;">
+            <button class="ability-btn ready" id="tormentaBtn">Tormenta x3</button>
+            <button class="ability-btn" id="precisionBtn">Golpe $1: OFF</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Columna Derecha: Tienda y Mejoras -->
+    <aside class="right-shop">
+      <div class="tabs-bar">
+        <button class="tab-btn active" id="tabToolsBtn">
+          <span>HERRAMIENTAS</span>
+          <span class="badge-pill" id="toolsBadge">0</span>
+        </button>
+        <button class="tab-btn" id="tabUpgradesBtn">
+          <span>MEJORAS</span>
+        </button>
+      </div>
+
+      <div class="shop-meta-bar" id="shopMetaBar">
+        <span>Desbloqueadas: <strong id="unlockedCountText">0 / 50</strong></span>
+        <span>5 Tiers · 50 armas</span>
+      </div>
+
+      <div class="tier-filters" id="tierFilters">
+        <button class="tier-btn active" data-tier="ALL"><span>ALL</span><span class="tier-dot" data-dot="ALL"></span></button>
+        <button class="tier-btn" data-tier="1"><span>T1</span><span class="tier-dot" data-dot="1"></span></button>
+        <button class="tier-btn" data-tier="2"><span>T2</span><span class="tier-dot" data-dot="2"></span></button>
+        <button class="tier-btn" data-tier="3"><span>T3</span><span class="tier-dot" data-dot="3"></span></button>
+        <button class="tier-btn" data-tier="4"><span>T4</span><span class="tier-dot" data-dot="4"></span></button>
+        <button class="tier-btn" data-tier="5"><span>T5</span><span class="tier-dot" data-dot="5"></span></button>
+      </div>
+
+      <div class="shop-scroll" id="shopList"></div>
+    </aside>
+  </main>
+
+  <!-- Modal Historia / Intro -->
+  <div class="modal-backdrop open" id="introModal">
+    <div class="modal-box">
+      <div class="modal-header">
+        <canvas id="introCandleCanvas" width="32" height="32" style="width:28px;height:28px;image-rendering:pixelated;flex-shrink:0;"></canvas>
+        <div class="modal-title">CENIZAS DE FORTUNA — LA PROMESA</div>
+      </div>
+      <div class="intro-story-text" id="introStoryText"></div>
+      <div class="modal-actions">
+        <button class="btn-pixel" id="introSkipBtn">Saltar Intro</button>
+        <button class="btn-pixel" id="introNextBtn" style="border-color:var(--accent-gold);color:var(--accent-gold);">Continuar ▶</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal Ajustes -->
+  <div class="modal-backdrop" id="settingsModal">
+    <div class="modal-box">
+      <div class="modal-header">
+        <div class="modal-title">⚙️ AJUSTES DE SONIDO, VOZ Y MÚSICA</div>
+      </div>
+      <div class="setting-row">
+        <div>
+          <div class="setting-label">🎵 Música de fondo y dramática</div>
+          <div class="setting-sub">Pista de la partida + banda sonora dramática al cierre</div>
+        </div>
+        <button class="toggle-btn on" id="toggleMusicBtn">ON</button>
+      </div>
+      <div class="setting-row">
+        <div>
+          <div class="setting-label">🗣️ Voces en cinemática y avisos</div>
+          <div class="setting-sub">Locución en español con respaldo sintetizado</div>
+        </div>
+        <button class="toggle-btn on" id="toggleVoiceBtn">ON</button>
+      </div>
+      <div class="setting-row">
+        <div>
+          <div class="setting-label">💵 Sonido al romper dinero</div>
+          <div class="setting-sub">Rasgado y chispa al destruir billetes</div>
+        </div>
+        <button class="toggle-btn on" id="toggleMoneySfxBtn">ON</button>
+      </div>
+      <div class="setting-row">
+        <div>
+          <div class="setting-label">🔊 Efectos del juego</div>
+          <div class="setting-sub">Desbloqueos, mejoras y bastones</div>
+        </div>
+        <button class="toggle-btn on" id="toggleGeneralSfxBtn">ON</button>
+      </div>
+      <div class="modal-actions">
+        <button class="btn-pixel" id="testVoiceBtn">Probar Voz</button>
+        <button class="btn-pixel" id="closeSettingsBtn" style="border-color:var(--accent-gold);color:var(--accent-gold);">Cerrar</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal Reinicio -->
+  <div class="modal-backdrop" id="resetModal">
+    <div class="modal-box">
+      <div class="modal-header">
+        <div class="modal-title">↺ REINICIAR PARTIDA</div>
+      </div>
+      <p style="margin:0;font-size:16px;color:#e5e7eb;">
+        Se borrará tu progreso, tu Anti-Dinero (Ø) y las 50 herramientas, y se volverá a sortear la pista. ¿Continuar?
+      </p>
+      <div class="modal-actions">
+        <button class="btn-pixel" id="cancelResetBtn">Cancelar</button>
+        <button class="btn-pixel btn-danger" id="confirmResetBtn">Sí, reiniciar todo</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Cinemática Animada + Contribuciones y Créditos Dramáticos -->
+  <div class="finale-overlay" id="finaleOverlay">
+    <div class="cinema-box" id="cinemaBox">
+      <div class="cinema-act" id="cinemaActLabel">CINEMÁTICA • PARTE 1/3: ABRIR LOS OJOS EN PRIMERA PERSONA</div>
+      <canvas class="cinema-canvas" id="cinemaCanvas"></canvas>
+      <div class="cinema-dialogue" id="cinemaDialogue">PROTAGONISTA: "...¿Dónde estoy? Los párpados me pesan... el zumbido de la calle se apaga."</div>
+      <div class="cinema-caption" id="cinemaCaption">Abrís los ojos en primera persona: primero oscuridad, luego el enfoque lento de una habitación.</div>
+    </div>
+
+    <div class="credits-box" id="creditsBox">
+      <div class="credits-roll" id="creditsRoll">
+        <div class="credits-heading">CONTRIBUCIONES Y CRÉDITOS</div>
+
+        <div class="collab-hero">
+          <div class="collab-hero-text">CON AYUDA DE LEONEL CALIVAR Y GÉMINI CREAMOS ESTE PROYECTO</div>
+        </div>
+
+        <div class="credits-heading">LO QUE NOS COSTÓ LEVANTAR ESTE PROYECTO</div>
+
+        <p class="drama-text">
+          Nada fue instantáneo ni liviano. Lo que nació como una idea oscura y obstinada —destruir
+          la fortuna hasta el último billete sin pasarse ni quedarse cortos— exigió incontables pruebas,
+          ajustar escalas gigantes, ordenar la interfaz y pelear contra cada fallo hasta que encajara.
+        </p>
+
+        <p class="drama-text accent">
+          Hubo idas y vueltas, cambios de rumbo, desvelos puliendo el pulso de cada golpe, el ritmo
+          de la música y la claridad de cada pantalla cuando el proyecto pedía más precisión.
+        </p>
+
+        <p class="drama-text">
+          Cada herramienta desbloqueada, cada mejora comprada y cada segundo dedicado a sostener esta
+          visión construyó lo que hoy tenés en pantalla. No fue solo un clic: fue insistir hasta el final.
+        </p>
+
+        <div class="credits-heading">CRÉDITOS</div>
+        <div class="credit-line"><strong>Dirección e impulso creativo:</strong> Leonel Calivar</div>
+        <div class="credit-line"><strong>Código, cinemática, voces y música dramática:</strong> Gémini</div>
+        <div class="credit-line"><strong>Universo:</strong> Cenizas de Fortuna — Ni Un Billete Más Ni Uno Menos</div>
+
+        <div class="credits-heading">CIERRE</div>
+        <p class="drama-text">
+          Ni un billete más ni uno menos. La cuenta quedó cerrada.
+        </p>
+      </div>
+    </div>
+
+    <div class="finale-footer">
+      <button class="btn-pixel" id="replayFinaleBtn">🔁 Repetir Cinemática y Créditos</button>
+      <button class="btn-pixel active" id="newRoundFromFinaleBtn">🔥 Nueva Ronda</button>
+      <button class="btn-pixel" id="closeFinaleBtn">Volver al tablero</button>
+    </div>
+  </div>
+
+  <script>
+    (() => {
+      const SAVE_KEY = 'cenizas_fortuna_save_v11';
+      const TOTAL_MONEY = 1_000_000_000;
+      const FURIA_DURATION = 15;
+      const FURIA_COOLDOWN = 300;
+      const TORMENTA_DURATION = 10;
+      const TORMENTA_COOLDOWN = 120;
+      const CANDY_DURATION = 20;
+
+      const MAX_FLYING_BILLS = 24;
+      const MIN_SFX_INTERVAL_MS = 65;
+      const MIN_BURST_INTERVAL_MS = 60;
+
+      const INTRO_LINES = [
+        "Un millonario te entregó $1,000,000,000. Para él es una fortuna; para ti es el veneno que cruzó la calle aquel día.",
+        "Tu hija corrió tras un billete en medio del asfalto y no pudiste alcanzarla a tiempo.",
+        "Cada billete roto se transforma en Anti-Dinero (Ø). Úsalo para desbloquear 50 herramientas y hacer arder hasta el último centavo."
+      ];
+
+      const TOOL_DEFS = [
+        { id: 1, tier: 1, name: "Manos Desnudas", desc: "Rasgar billetes con rabia pura.", baseCost: 12, clickAdd: 1, dpsAdd: 0 },
+        { id: 2, tier: 1, name: "Uñas Afiladas", desc: "Desgarra fajos enteros con más filo.", baseCost: 45, clickAdd: 2, dpsAdd: 1 },
+        { id: 3, tier: 1, name: "Tijeras Oxidadas", desc: "Cortes secos y constantes.", baseCost: 130, clickAdd: 4, dpsAdd: 3 },
+        { id: 4, tier: 1, name: "Cúter de Taller", desc: "Rebana paquetes de billetes al instante.", baseCost: 340, clickAdd: 8, dpsAdd: 7 },
+        { id: 5, tier: 1, name: "Mazo de Goma", desc: "Golpea pilas compactas sin piedad.", baseCost: 820, clickAdd: 14, dpsAdd: 15 },
+        { id: 6, tier: 1, name: "Pala de Acero", desc: "Aplasta y revuelve el montón.", baseCost: 1950, clickAdd: 24, dpsAdd: 32 },
+        { id: 7, tier: 1, name: "Martillo Demoledor", desc: "Impactos pesados que deshacen el papel.", baseCost: 4600, clickAdd: 40, dpsAdd: 68 },
+        { id: 8, tier: 1, name: "Hacha Leñadora", desc: "Abre zanjas entre los billetes.", baseCost: 11000, clickAdd: 68, dpsAdd: 145 },
+        { id: 9, tier: 1, name: "Yunque Caído", desc: "Aplasta grandes bloques de efectivo.", baseCost: 26500, clickAdd: 115, dpsAdd: 310 },
+        { id: 10, tier: 1, name: "Prensa Hidráulica", desc: "Compacta y tritura fajos gruesos.", baseCost: 64000, clickAdd: 190, dpsAdd: 660 },
+        { id: 11, tier: 2, name: "Caja de Fósforos", desc: "Pequeñas llamas que muerden el papel.", baseCost: 155000, clickAdd: 310, dpsAdd: 1400 },
+        { id: 12, tier: 2, name: "Encendedor de Bolsillo", desc: "Chispas rápidas sobre la pila.", baseCost: 375000, clickAdd: 510, dpsAdd: 2950 },
+        { id: 13, tier: 2, name: "Vela de Duelo", desc: "Arde despacio consumiendo el recuerdo.", baseCost: 900000, clickAdd: 840, dpsAdd: 6200 },
+        { id: 14, tier: 2, name: "Antorcha de Alquitrán", desc: "Humo negro y fuego sostenido.", baseCost: 2150000, clickAdd: 1380, dpsAdd: 13000 },
+        { id: 15, tier: 2, name: "Lámpara de Queroseno", desc: "Ilumina y devora montones de billetes.", baseCost: 5100000, clickAdd: 2250, dpsAdd: 27500 },
+        { id: 16, tier: 2, name: "Soplete de Soldador", desc: "Llama concentrada que carboniza rápido.", baseCost: 12200000, clickAdd: 3700, dpsAdd: 58000 },
+        { id: 17, tier: 2, name: "Brasero de Hierro", desc: "Mantiene un horno vivo bajo la pila.", baseCost: 29000000, clickAdd: 6100, dpsAdd: 122000 },
+        { id: 18, tier: 2, name: "Cóctel Incendiario", desc: "Estallido de llamas sobre el efectivo.", baseCost: 69000000, clickAdd: 10000, dpsAdd: 255000 },
+        { id: 19, tier: 2, name: "Lanzallamas Manual", desc: "Barrido ígneo sobre toda la mesa.", baseCost: 165000000, clickAdd: 16500, dpsAdd: 530000 },
+        { id: 20, tier: 2, name: "Horno de Cenizas", desc: "Convierte fajos en polvo gris.", baseCost: 395000000, clickAdd: 27000, dpsAdd: 1100000 },
+        { id: 21, tier: 3, name: "Ácido Sulfúrico", desc: "Disuelve las fibras del papel.", baseCost: 940000000, clickAdd: 44000, dpsAdd: 2280000 },
+        { id: 22, tier: 3, name: "Disolvente Industrial", desc: "Ablanda y arruina pilas enteras.", baseCost: 2240000000, clickAdd: 72000, dpsAdd: 4700000 },
+        { id: 23, tier: 3, name: "Trituradora de Papel", desc: "Tiras finas sin descanso.", baseCost: 5350000000, clickAdd: 118000, dpsAdd: 9700000 },
+        { id: 24, tier: 3, name: "Sierra Circular", desc: "Corte giratorio de alta velocidad.", baseCost: 12750000000, clickAdd: 192000, dpsAdd: 20000000 },
+        { id: 25, tier: 3, name: "Molinillo de Acero", desc: "Muele billetes hasta volverlos pulpa.", baseCost: 30400000000, clickAdd: 315000, dpsAdd: 41000000 },
+        { id: 26, tier: 3, name: "Cuba Corrosiva", desc: "Inmersión química constante.", baseCost: 72500000000, clickAdd: 515000, dpsAdd: 84000000 },
+        { id: 27, tier: 3, name: "Compactadora de Basura", desc: "Aplasta y deshecha como chatarra.", baseCost: 173000000000, clickAdd: 840000, dpsAdd: 172000000 },
+        { id: 28, tier: 3, name: "Turbina Trituradora", desc: "Aspira y destroza fajos en el aire.", baseCost: 412000000000, clickAdd: 1380000, dpsAdd: 350000000 },
+        { id: 29, tier: 3, name: "Incinerador Rotativo", desc: "Calor industrial continuo.", baseCost: 980000000000, clickAdd: 2250000, dpsAdd: 720000000 },
+        { id: 30, tier: 3, name: "Fundición de Billetes", desc: "Reduce todo a escoria humeante.", baseCost: 2340000000000, clickAdd: 3680000, dpsAdd: 1480000000 },
+        { id: 31, tier: 4, name: "Taladro Sísmico", desc: "Sacude y fractura la montaña de dinero.", baseCost: 5580000000000, clickAdd: 6000000, dpsAdd: 3040000000 },
+        { id: 32, tier: 4, name: "Cargas de Demolición", desc: "Detonaciones controladas sobre el montón.", baseCost: 13300000000000, clickAdd: 9800000, dpsAdd: 6250000000 },
+        { id: 33, tier: 4, name: "Cañón de Plasma", desc: "Descargas incandescentes.", baseCost: 31700000000000, clickAdd: 16000000, dpsAdd: 12800000000 },
+        { id: 34, tier: 4, name: "Rayo Desintegrador", desc: "Borra los bordes de cada billete.", baseCost: 75500000000000, clickAdd: 26200000, dpsAdd: 26300000000 },
+        { id: 35, tier: 4, name: "Vórtice de Cenizas", desc: "Remolino de fuego y papel quemado.", baseCost: 180000000000000, clickAdd: 42800000, dpsAdd: 54000000000 },
+        { id: 36, tier: 4, name: "Batería de Morteros", desc: "Bombardeo constante sobre la bóveda.", baseCost: 429000000000000, clickAdd: 70000000, dpsAdd: 111000000000 },
+        { id: 37, tier: 4, name: "Reactor Térmico", desc: "Vaporiza billetes por radiación.", baseCost: 1.02e15, clickAdd: 114000000, dpsAdd: 228000000000 },
+        { id: 38, tier: 4, name: "Pulso Electromagnético", desc: "Deshace la estructura material del papel.", baseCost: 2.43e15, clickAdd: 186000000, dpsAdd: 468000000000 },
+        { id: 39, tier: 4, name: "Láser Orbital", desc: "Haz desde el cielo directo al objetivo.", baseCost: 5.79e15, clickAdd: 304000000, dpsAdd: 960000000000 },
+        { id: 40, tier: 4, name: "Cataclismo de Papel", desc: "Tormenta destructiva a gran escala.", baseCost: 1.38e16, clickAdd: 496000000, dpsAdd: 1.97e12 },
+        { id: 41, tier: 5, name: "Grieta del Olvido", desc: "Abre una falla que traga el efectivo.", baseCost: 3.29e16, clickAdd: 810000000, dpsAdd: 4.04e12 },
+        { id: 42, tier: 5, name: "Motor de Entropía", desc: "Acelera el desgaste final de cada billete.", baseCost: 7.84e16, clickAdd: 1.32e9, dpsAdd: 8.29e12 },
+        { id: 43, tier: 5, name: "Singularidad Menor", desc: "Atrae y desgarra pilas hacia el centro.", baseCost: 1.87e17, clickAdd: 2.15e9, dpsAdd: 1.70e13 },
+        { id: 44, tier: 5, name: "Fauces del Vacío", desc: "Devora cantidades imposibles de dinero.", baseCost: 4.46e17, clickAdd: 3.51e9, dpsAdd: 3.49e13 },
+        { id: 45, tier: 5, name: "Reloj de Ceniza", desc: "Consume el valor como arena cayendo.", baseCost: 1.06e18, clickAdd: 5.72e9, dpsAdd: 7.16e13 },
+        { id: 46, tier: 5, name: "Eclipse de Fortuna", desc: "Apaga por completo el brillo del oro.", baseCost: 2.53e18, clickAdd: 9.33e9, dpsAdd: 1.47e14 },
+        { id: 47, tier: 5, name: "Eco de la Calle", desc: "Cada golpe resuena con fuerza absoluta.", baseCost: 6.03e18, clickAdd: 1.52e10, dpsAdd: 3.01e14 },
+        { id: 48, tier: 5, name: "Núcleo de Ruina", desc: "Libera energía que pulveriza fajos.", baseCost: 1.44e19, clickAdd: 2.48e10, dpsAdd: 6.18e14 },
+        { id: 49, tier: 5, name: "Horizonte Cero", desc: "Nada sobrevive a su paso.", baseCost: 3.43e19, clickAdd: 4.04e10, dpsAdd: 1.27e15 },
+        { id: 50, tier: 5, name: "Agujero Negro del Dinero", desc: "Traga el billón entero hasta el último centavo.", baseCost: 8.17e19, clickAdd: 6.59e10, dpsAdd: 2.60e15 }
+      ];
+
+      const UPGRADE_DEFS = [
+        { id: "anti_harvest", name: "Cosecha de Anti-Dinero", desc: "Aumenta el Anti-Dinero (Ø) obtenido (+15% por nivel).", baseCost: 25, growth: 1.55, maxLevel: 50 },
+        { id: "crit_chance", name: "Golpe de Rabia (Probabilidad)", desc: "Probabilidad de crítico al tocar (+2% por nivel, hasta 80%).", baseCost: 60, growth: 1.5, maxLevel: 40 },
+        { id: "crit_mult", name: "Fuerza Crítica (Multiplicador)", desc: "Aumenta el daño crítico (+0.5x por nivel).", baseCost: 90, growth: 1.58, maxLevel: 50 },
+        { id: "global_fury", name: "Determinación Inquebrantable", desc: "Potencia clic y DPS un +12% por nivel.", baseCost: 150, growth: 1.62, maxLevel: 60 }
+      ];
+
+      const TRACKS = [
+        { id: "normal_1", name: "Lluvia sobre el Asfalto", isXmas: false, tempoMs: 240, notes: [220, 261.63, 293.66, 261.63, 196, 220, 246.94, 220] },
+        { id: "normal_2", name: "Latidos de Ceniza", isXmas: false, tempoMs: 205, notes: [164.81, 196, 220, 246.94, 220, 196, 164.81, 146.83] },
+        { id: "normal_3", name: "Pasos en la Noche", isXmas: false, tempoMs: 225, notes: [293.66, 329.63, 293.66, 220, 246.94, 293.66, 220, 196] },
+        { id: "normal_4", name: "Hierro y Humo", isXmas: false, tempoMs: 185, notes: [146.83, 146.83, 220, 196, 174.61, 164.81, 146.83, 130.81] },
+        { id: "normal_5", name: "Última Promesa", isXmas: false, tempoMs: 255, notes: [261.63, 329.63, 392.0, 329.63, 293.66, 261.63, 246.94, 220] },
+        { id: "xmas_6", name: "🎄 Villancico de Bastones", isXmas: true, tempoMs: 210, notes: [329.63, 329.63, 329.63, 261.63, 392.0, 392.0, 329.63, 293.66] }
+      ];
+
+      const CINEMA_SCENES = [
+        {
+          act: "CINEMÁTICA • PARTE 1/3: ABRIR LOS OJOS EN PRIMERA PERSONA",
+          dialogue: 'PROTAGONISTA: "...¿Dónde estoy? Los párpados me pesan... el zumbido de la calle se apaga."',
+          caption: "Abrís los ojos en primera persona: primero oscuridad, luego el enfoque lento de una habitación.",
+          voice: "Parte uno: abrís los ojos en primera persona. El zumbido de la calle se apaga y la vista empieza a enfocar."
+        },
+        {
+          act: "CINEMÁTICA • PARTE 2/3: EL BILLÓN, LA CALLE Y EL EMPUJÓN",
+          dialogue: 'MILLONARIO: "Tomá el billón." · HIJA: "¡Papá, el billete!" · PROTAGONISTA: "¡No vayas ahí!"',
+          caption: "Vuelve el eco del sueño: el billón, tu hija corriendo tras un billete en la calle y vos empujándola a tiempo.",
+          voice: "Parte dos: el billón y la calle. Tu hija corre tras un billete y vos la empujás a tiempo antes del golpe."
+        },
+        {
+          act: "CINEMÁTICA • PARTE 3/3: REENCUENTRO EN EL HOSPITAL",
+          dialogue: 'HIJA: "¡Papá, despertaste!" · PROTAGONISTA: "Estás a salvo... ya pasó todo."',
+          caption: "Enfocate de lleno en el hospital: tu hija está a tu lado, a salvo. Todo el odio al dinero era el eco del sueño.",
+          voice: "Parte tres: en el hospital, tu hija está a tu lado a salvo. Todo era el eco de un sueño. Ni un billete más ni uno menos."
+        }
+      ];
+
+      function rollSessionTrackIndex() {
+        return Math.random() < 0.14 ? 5 : Math.floor(Math.random() * 5);
+      }
+
+      function createDefaultState() {
+        const toolLevels = {};
+        for (const t of TOOL_DEFS) toolLevels[t.id] = 0;
+        const upgradeLevels = {};
+        for (const u of UPGRADE_DEFS) upgradeLevels[u.id] = 0;
+
+        return {
+          destroyed: 0,
+          antiMoney: 0,
+          toolLevels,
+          upgradeLevels,
+          furiaActiveLeft: 0,
+          furiaCooldownLeft: 0,
+          tormentaActiveLeft: 0,
+          tormentaCooldownLeft: 0,
+          precisionOneDollar: false,
+          candyCount: 0,
+          candyActiveLeft: 0,
+          candySpawnTimer: 0,
+          trackIndex: rollSessionTrackIndex(),
+          settings: {
+            musicOn: true,
+            voiceOn: true,
+            moneySfxOn: true,
+            generalSfxOn: true
+          },
+          introDone: false,
+          finaleAutoPlayed: false
+        };
+      }
+
+      function sanitizeNumber(val, fallback = 0, maxVal = Infinity) {
+        if (typeof val !== 'number' || !Number.isFinite(val) || val < 0) return fallback;
+        return Math.min(val, maxVal);
+      }
+
+      function loadState() {
+        const base = createDefaultState();
+        try {
+          const raw = localStorage.getItem(SAVE_KEY);
+          if (!raw) return base;
+          const parsed = JSON.parse(raw);
+          if (!parsed || typeof parsed !== 'object') return base;
+
+          const cleanTools = { ...base.toolLevels };
+          if (parsed.toolLevels && typeof parsed.toolLevels === 'object') {
+            for (const t of TOOL_DEFS) {
+              cleanTools[t.id] = Math.floor(sanitizeNumber(parsed.toolLevels[t.id], 0, 9999));
+            }
+          }
+
+          const cleanUpgrades = { ...base.upgradeLevels };
+          if (parsed.upgradeLevels && typeof parsed.upgradeLevels === 'object') {
+            for (const u of UPGRADE_DEFS) {
+              cleanUpgrades[u.id] = Math.floor(sanitizeNumber(parsed.upgradeLevels[u.id], 0, u.maxLevel));
+            }
+          }
+
+          return {
+            ...base,
+            destroyed: sanitizeNumber(parsed.destroyed, 0, TOTAL_MONEY),
+            antiMoney: sanitizeNumber(parsed.antiMoney, 0, 1e30),
+            toolLevels: cleanTools,
+            upgradeLevels: cleanUpgrades,
+            furiaActiveLeft: sanitizeNumber(parsed.furiaActiveLeft, 0, FURIA_DURATION),
+            furiaCooldownLeft: sanitizeNumber(parsed.furiaCooldownLeft, 0, FURIA_COOLDOWN),
+            tormentaActiveLeft: sanitizeNumber(parsed.tormentaActiveLeft, 0, TORMENTA_DURATION),
+            tormentaCooldownLeft: sanitizeNumber(parsed.tormentaCooldownLeft, 0, TORMENTA_COOLDOWN),
+            precisionOneDollar: Boolean(parsed.precisionOneDollar),
+            candyCount: Math.floor(sanitizeNumber(parsed.candyCount, 0, 9999)),
+            candyActiveLeft: sanitizeNumber(parsed.candyActiveLeft, 0, 600),
+            candySpawnTimer: sanitizeNumber(parsed.candySpawnTimer, 0, 60),
+            trackIndex: Math.floor(sanitizeNumber(parsed.trackIndex, base.trackIndex, TRACKS.length - 1)),
+            settings: {
+              musicOn: parsed.settings?.musicOn !== false,
+              voiceOn: parsed.settings?.voiceOn !== false,
+              moneySfxOn: parsed.settings?.moneySfxOn !== false,
+              generalSfxOn: parsed.settings?.generalSfxOn !== false
+            },
+            introDone: Boolean(parsed.introDone),
+            finaleAutoPlayed: Boolean(parsed.finaleAutoPlayed)
+          };
+        } catch {
+          return base;
+        }
+      }
+
+      let state = loadState();
+      let notifiedUnlockIds = new Set();
+      let activeTab = 'tools';
+      let activeTierFilter = 'ALL';
+      let introStep = 0;
+      let toastTimeout = null;
+      let currentToastToolId = null;
+      let highlightedToolId = null;
+      let highlightTimeout = null;
+
+      let audioCtx = null;
+      let musicInterval = null;
+      let dramaMusicInterval = null;
+      let dramaStep = 0;
+      let noteCursor = 0;
+      let lastMoneySfxTime = 0;
+      let lastBurstTime = 0;
+      let lastPointerTriggerTime = 0;
+
+      let finaleOpen = false;
+      let cinemaElapsed = 0;
+      let lastSceneIdx = -1;
+
+      function ensureAudio() {
+        if (!audioCtx) {
+          const Ctx = window.AudioContext || window.webkitAudioContext;
+          if (Ctx) audioCtx = new Ctx();
+        }
+        if (audioCtx && audioCtx.state === 'suspended') {
+          audioCtx.resume().catch(() => {});
+        }
+        return audioCtx;
+      }
+
+      function playTone(freq, duration = 0.08, type = 'square', gainVal = 0.035, slideTo = null) {
+        const ctx = ensureAudio();
+        if (!ctx) return;
+        const now = ctx.currentTime;
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = type;
+        osc.frequency.setValueAtTime(freq, now);
+        if (slideTo) {
+          osc.frequency.exponentialRampToValueAtTime(Math.max(30, slideTo), now + duration);
+        }
+        gain.gain.setValueAtTime(gainVal, now);
+        gain.gain.exponentialRampToValueAtTime(0.0008, now + duration);
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start(now);
+        osc.stop(now + duration + 0.01);
+      }
+
+      function speakLine(role, text, force = false) {
+        document.getElementById('voiceRole').textContent = role;
+        document.getElementById('voiceMsg').textContent = text;
+        if (!state.settings.voiceOn) return;
+        if ('speechSynthesis' in window) {
+          try {
+            if (force) window.speechSynthesis.cancel();
+            const utter = new SpeechSynthesisUtterance(text);
+            utter.lang = 'es-AR';
+            utter.rate = role === 'MÁQUINA' ? 1.08 : 0.98;
+            utter.pitch = role === 'MÁQUINA' ? 0.8 : 1.0;
+            utter.volume = 0.9;
+            window.speechSynthesis.speak(utter);
+            return;
+          } catch {}
+        }
+        if (state.settings.generalSfxOn) {
+          playTone(role === 'MÁQUINA' ? 220 : 330, 0.09, 'triangle', 0.03);
+        }
+      }
+
+      function startDramaticMusic() {
+        stopDramaticMusic();
+        if (!state.settings.musicOn) return;
+        ensureAudio();
+        const bassNotes = [73.42, 73.42, 58.27, 58.27, 49.0, 49.0, 55.0, 55.0];
+        const leadNotes = [293.66, 349.23, 440.0, 392.0, 349.23, 329.63, 293.66, 277.18];
+        dramaStep = 0;
+
+        const stepFn = () => {
+          if (!finaleOpen || !state.settings.musicOn) return;
+          const bFreq = bassNotes[dramaStep % bassNotes.length];
+          const lFreq = leadNotes[dramaStep % leadNotes.length];
+          playTone(bFreq, 0.68, 'sawtooth', 0.045, bFreq * 0.96);
+          setTimeout(() => {
+            if (finaleOpen && state.settings.musicOn) {
+              playTone(lFreq, 0.55, 'triangle', 0.035);
+            }
+          }, 110);
+          dramaStep++;
+        };
+
+        stepFn();
+        dramaMusicInterval = setInterval(stepFn, 750);
+      }
+
+      function stopDramaticMusic() {
+        if (dramaMusicInterval) {
+          clearInterval(dramaMusicInterval);
+          dramaMusicInterval = null;
+        }
+      }
+
+      function playMoneyBreakSfx(isCrit = false) {
+        if (!state.settings.moneySfxOn) return;
+        const nowMs = performance.now();
+        if (nowMs - lastMoneySfxTime < MIN_SFX_INTERVAL_MS) return;
+        lastMoneySfxTime = nowMs;
+        const baseFreq = isCrit ? 340 + Math.random() * 90 : 170 + Math.random() * 65;
+        playTone(baseFreq, 0.05, 'sawtooth', isCrit ? 0.038 : 0.02, baseFreq * 0.58);
+      }
+
+      function playGeneralSfx(kind) {
+        if (!state.settings.generalSfxOn) return;
+        if (kind === 'buy') playTone(440, 0.07, 'square', 0.035, 660);
+        else if (kind === 'unlock_alert') {
+          playTone(523.25, 0.08, 'triangle', 0.04);
+          setTimeout(() => playTone(659.25, 0.1, 'triangle', 0.04), 85);
+        } else if (kind === 'buff') playTone(220, 0.14, 'sawtooth', 0.045, 520);
+        else if (kind === 'candy') playTone(587.33, 0.07, 'sine', 0.045, 880);
+      }
+
+      function startMusicLoop() {
+        if (musicInterval) {
+          clearInterval(musicInterval);
+          musicInterval = null;
+        }
+        const track = TRACKS[state.trackIndex] || TRACKS[0];
+        musicInterval = setInterval(() => {
+          if (finaleOpen || !state.settings.musicOn) return;
+          if (!audioCtx || audioCtx.state !== 'running') return;
+          const note = track.notes[noteCursor % track.notes.length];
+          noteCursor++;
+          playTone(note, (track.tempoMs / 1000) * 0.72, track.isXmas ? 'triangle' : 'square', 0.015);
+        }, track.tempoMs);
+      }
+
+      function updateTrackLabel() {
+        const track = TRACKS[state.trackIndex] || TRACKS[0];
+        const statusTxt = state.settings.musicOn ? '' : ' (Apagada)';
+        const xmasTag = track.isXmas ? ' · EVENTO NAVIDAD' : '';
+        document.getElementById('trackIndicator').textContent = `🎵 Pista: ${track.name}${xmasTag}${statusTxt}`;
+        document.getElementById('xmasBanner').classList.toggle('active', Boolean(track.isXmas));
+      }
+
+      function getToolCost(tool, level) {
+        const tierMult = 1 + (tool.tier - 1) * 0.045;
+        return Math.floor(tool.baseCost * Math.pow(1.22 * tierMult, level));
+      }
+
+      function getUpgradeCost(upg, level) {
+        return Math.floor(upg.baseCost * Math.pow(upg.growth, level));
+      }
+
+      function getGlobalMultiplier() {
+        const furyMult = state.furiaActiveLeft > 0 ? 2 : 1;
+        const detMult = 1 + (state.upgradeLevels.global_fury || 0) * 0.12;
+        const candyMult = state.candyActiveLeft > 0 ? 1.75 : 1;
+        return furyMult * detMult * candyMult;
+      }
+
+      function getClickPower() {
+        if (state.precisionOneDollar) return 1;
+        let baseClick = 1;
+        for (const t of TOOL_DEFS) {
+          const lvl = state.toolLevels[t.id] || 0;
+          if (lvl > 0) baseClick += t.clickAdd * lvl;
+        }
+        const tormentaMult = state.tormentaActiveLeft > 0 ? 3 : 1;
+        return Math.max(1, baseClick * tormentaMult * getGlobalMultiplier());
+      }
+
+      function getDps() {
+        let dps = 0;
+        for (const t of TOOL_DEFS) {
+          const lvl = state.toolLevels[t.id] || 0;
+          if (lvl > 0) dps += t.dpsAdd * lvl;
+        }
+        return dps * getGlobalMultiplier();
+      }
+
+      function getAntiRatio() {
+        return 1 + (state.upgradeLevels.anti_harvest || 0) * 0.15;
+      }
+
+      function getCritChance() {
+        return Math.min(0.8, (state.upgradeLevels.crit_chance || 0) * 0.02);
+      }
+
+      function getCritMult() {
+        return 2.5 + (state.upgradeLevels.crit_mult || 0) * 0.5;
+      }
+
+      function formatMoney(num) {
+        if (!Number.isFinite(num)) return '$∞';
+        if (num < 1_000_000_000) return '$' + Math.floor(num).toLocaleString('en-US');
+        const units = ['B', 'T', 'Qa', 'Qi', 'Sx', 'Sp', 'Oc', 'No', 'Dc'];
+        let uIdx = -1;
+        let val = num / 1e9;
+        while (val >= 1000 && uIdx < units.length - 1) {
+          val /= 1000;
+          uIdx++;
+        }
+        return '$' + val.toFixed(2) + (units[uIdx] || 'B');
+      }
+
+      function formatAnti(num) {
+        if (!Number.isFinite(num)) return '∞ Ø';
+        if (num < 10_000_000) return Math.floor(num).toLocaleString('en-US') + ' Ø';
+        const units = ['M', 'B', 'T', 'Qa', 'Qi', 'Sx'];
+        let uIdx = -1;
+        let val = num / 1e6;
+        while (val >= 1000 && uIdx < units.length - 1) {
+          val /= 1000;
+          uIdx++;
+        }
+        return val.toFixed(2) + (units[uIdx] || 'M') + ' Ø';
+      }
+
+      let creditsStarted = false;
+
+      function startCreditsPhase() {
+        if (creditsStarted) return;
+        creditsStarted = true;
+        document.getElementById('cinemaBox').classList.add('compact-for-credits');
+        const creditsBox = document.getElementById('creditsBox');
+        creditsBox.classList.add('visible');
+        resizeCinemaCanvas();
+
+        const rollEl = document.getElementById('creditsRoll');
+        rollEl.style.animation = 'none';
+        void rollEl.offsetWidth;
+        rollEl.style.animation = '';
+        speakLine('AUDITOR', 'Créditos finales: Leonel Calivar y Gémini. Ni un billete más ni uno menos.', true);
+      }
+
+      function openFinaleSequence(force = false) {
+        if (!force && state.finaleAutoPlayed) return;
+        state.finaleAutoPlayed = true;
+        saveState();
+
+        finaleOpen = true;
+        cinemaElapsed = 0;
+        lastSceneIdx = -1;
+        creditsStarted = false;
+
+        document.getElementById('cinemaBox').classList.remove('compact-for-credits');
+        document.getElementById('creditsBox').classList.remove('visible');
+        document.getElementById('finaleOverlay').classList.add('open');
+        resizeCinemaCanvas();
+        startDramaticMusic();
+
+        triggerScene(0);
+      }
+
+      function triggerScene(idx) {
+        const sc = CINEMA_SCENES[idx] || CINEMA_SCENES[CINEMA_SCENES.length - 1];
+        document.getElementById('cinemaActLabel').textContent = sc.act;
+        document.getElementById('cinemaDialogue').textContent = sc.dialogue;
+        document.getElementById('cinemaCaption').textContent = sc.caption;
+        speakLine('AUDITOR', sc.voice, true);
+      }
+
+      function closeFinaleSequence() {
+        finaleOpen = false;
+        stopDramaticMusic();
+        document.getElementById('finaleOverlay').classList.remove('open');
+      }
+
+      function destroyMoney(amount, isCrit = false, spawnPos = null, withBurst = true) {
+        if (typeof amount !== 'number' || !Number.isFinite(amount) || amount <= 0) return;
+        const remaining = Math.max(0, TOTAL_MONEY - state.destroyed);
+        const actualDestroyed = Math.min(remaining, amount);
+        if (actualDestroyed <= 0) return;
+
+        state.destroyed = Math.min(TOTAL_MONEY, state.destroyed + actualDestroyed);
+        const gainedAnti = actualDestroyed * getAntiRatio();
+        if (Number.isFinite(gainedAnti) && gainedAnti > 0) {
+          state.antiMoney = Math.min(1e30, state.antiMoney + gainedAnti);
+        }
+
+        playMoneyBreakSfx(isCrit);
+        if (withBurst) spawnBillBurst(spawnPos, isCrit);
+
+        if (state.destroyed >= TOTAL_MONEY && !state.finaleAutoPlayed) {
+          openFinaleSequence(false);
+        }
+      }
+
+      function showUnlockToast(tool) {
+        currentToastToolId = tool.id;
+        document.getElementById('unlockToastTitle').textContent =
+          `T${tool.tier} · ${tool.name} (${formatAnti(getToolCost(tool, 0))})`;
+        document.getElementById('unlockToast').classList.add('visible');
+        playGeneralSfx('unlock_alert');
+        if (toastTimeout) clearTimeout(toastTimeout);
+        toastTimeout = setTimeout(() => {
+          document.getElementById('unlockToast').classList.remove('visible');
+        }, 3800);
+      }
+
+      function checkUnlockNotifications() {
+        const newlyAffordable = [];
+        for (const t of TOOL_DEFS) {
+          const lvl = state.toolLevels[t.id] || 0;
+          if (lvl > 0) {
+            notifiedUnlockIds.delete(t.id);
+            continue;
+          }
+          if (state.antiMoney >= getToolCost(t, 0)) {
+            if (!notifiedUnlockIds.has(t.id)) {
+              notifiedUnlockIds.add(t.id);
+              newlyAffordable.push(t);
+            }
+          } else {
+            notifiedUnlockIds.delete(t.id);
+          }
+        }
+        if (newlyAffordable.length > 0) {
+          showUnlockToast(newlyAffordable[newlyAffordable.length - 1]);
+        }
+
+        const unlockableByTier = { 1: 0, 2: 0, 3: 0, 4: 0, 5: 0 };
+        let totalUnlockable = 0;
+        for (const t of TOOL_DEFS) {
+          if ((state.toolLevels[t.id] || 0) === 0 && state.antiMoney >= getToolCost(t, 0)) {
+            unlockableByTier[t.tier]++;
+            totalUnlockable++;
+          }
+        }
+
+        const toolsBadge = document.getElementById('toolsBadge');
+        toolsBadge.textContent = totalUnlockable > 0 ? `+${totalUnlockable}` : '';
+        toolsBadge.classList.toggle('show', totalUnlockable > 0);
+
+        const allDot = document.querySelector('[data-dot="ALL"]');
+        if (allDot) {
+          allDot.textContent = totalUnlockable > 0 ? totalUnlockable : '';
+          allDot.classList.toggle('show', totalUnlockable > 0);
+        }
+        for (let tier = 1; tier <= 5; tier++) {
+          const dot = document.querySelector(`[data-dot="${tier}"]`);
+          if (dot) {
+            dot.textContent = unlockableByTier[tier] > 0 ? unlockableByTier[tier] : '';
+            dot.classList.toggle('show', unlockableByTier[tier] > 0);
+          }
+        }
+      }
+
+      function renderShop() {
+        const listEl = document.getElementById('shopList');
+        const tierFiltersEl = document.getElementById('tierFilters');
+        const metaBarEl = document.getElementById('shopMetaBar');
+
+        let unlockedCount = 0;
+        for (const t of TOOL_DEFS) {
+          if ((state.toolLevels[t.id] || 0) > 0) unlockedCount++;
+        }
+        document.getElementById('unlockedCountText').textContent = `${unlockedCount} / ${TOOL_DEFS.length}`;
+
+        if (activeTab === 'tools') {
+          tierFiltersEl.style.display = 'flex';
+          metaBarEl.style.display = 'flex';
+          const filtered = TOOL_DEFS.filter(t => activeTierFilter === 'ALL' || String(t.tier) === activeTierFilter);
+          listEl.innerHTML = '';
+
+          for (const t of filtered) {
+            const lvl = state.toolLevels[t.id] || 0;
+            const cost = getToolCost(t, lvl);
+            const canAfford = state.antiMoney >= cost;
+            const isLocked = lvl === 0;
+
+            const card = document.createElement('div');
+            card.className = 'item-card' + (canAfford ? ' can-afford' : '') + (highlightedToolId === t.id ? ' highlight-pulse' : '');
+            card.dataset.toolId = String(t.id);
+            card.innerHTML = `
+              <div class="item-info">
+                <div class="item-top-line">
+                  <span class="item-name">${t.name}</span>
+                  <span class="item-tag">T${t.tier} · Nv.${lvl}</span>
+                </div>
+                <div class="item-desc">${t.desc}</div>
+                <div class="item-stats">+${formatMoney(t.clickAdd)}/clic · +${formatMoney(t.dpsAdd)}/s</div>
+              </div>
+              <button class="buy-btn" ${canAfford ? '' : 'disabled'}>
+                ${isLocked ? 'Desbloquear' : 'Mejorar'}<br>${formatAnti(cost)}
+              </button>
+            `;
+            card.querySelector('.buy-btn').addEventListener('click', () => {
+              if (state.antiMoney < cost) return;
+              ensureAudio();
+              state.antiMoney -= cost;
+              state.toolLevels[t.id] = lvl + 1;
+              playGeneralSfx('buy');
+              speakLine('MÁQUINA', `${t.name} nivel ${lvl + 1}.`, false);
+              saveState();
+              checkUnlockNotifications();
+              renderShop();
+              updateHud();
+            });
+            listEl.appendChild(card);
+          }
+        } else {
+          tierFiltersEl.style.display = 'none';
+          metaBarEl.style.display = 'none';
+          listEl.innerHTML = '';
+
+          for (const u of UPGRADE_DEFS) {
+            const lvl = state.upgradeLevels[u.id] || 0;
+            const maxed = lvl >= u.maxLevel;
+            const cost = getUpgradeCost(u, lvl);
+            const canAfford = !maxed && state.antiMoney >= cost;
+
+            const card = document.createElement('div');
+            card.className = 'item-card' + (canAfford ? ' can-afford' : '');
+            card.innerHTML = `
+              <div class="item-info">
+                <div class="item-top-line">
+                  <span class="item-name">${u.name}</span>
+                  <span class="item-tag">Nv.${lvl}/${u.maxLevel}</span>
+                </div>
+                <div class="item-desc">${u.desc}</div>
+              </div>
+              <button class="buy-btn" ${canAfford ? '' : 'disabled'}>
+                ${maxed ? 'MÁXIMO' : `Subir<br>${formatAnti(cost)}`}
+              </button>
+            `;
+            card.querySelector('.buy-btn').addEventListener('click', () => {
+              if (maxed || state.antiMoney < cost) return;
+              ensureAudio();
+              state.antiMoney -= cost;
+              state.upgradeLevels[u.id] = lvl + 1;
+              playGeneralSfx('buy');
+              saveState();
+              renderShop();
+              updateHud();
+            });
+            listEl.appendChild(card);
+          }
+        }
+      }
+
+      function formatClock(sec) {
+        const s = Math.max(0, Math.ceil(sec));
+        if (s >= 60) {
+          const m = Math.floor(s / 60);
+          return `${m}m ${String(s % 60).padStart(2, '0')}s`;
+        }
+        return `${s}s`;
+      }
+
+      function updateHud() {
+        const remaining = Math.max(0, TOTAL_MONEY - state.destroyed);
+        const pct = Math.min(100, (state.destroyed / TOTAL_MONEY) * 100);
+
+        document.getElementById('moneyDestroyedText').textContent = formatMoney(state.destroyed);
+        document.getElementById('moneyRemainingText').textContent = formatMoney(remaining);
+        document.getElementById('antiMoneyText').textContent = formatAnti(state.antiMoney);
+        document.getElementById('clickPowerText').textContent = state.precisionOneDollar ? '$1' : formatMoney(getClickPower());
+        document.getElementById('dpsText').textContent = `${formatMoney(getDps())}/s`;
+        document.getElementById('ratioText').textContent = `${Math.round(getAntiRatio() * 100)}%`;
+        document.getElementById('precisionBadge').textContent = state.precisionOneDollar ? 'ON ($1)' : 'OFF';
+        document.getElementById('progressFill').style.width = `${pct}%`;
+        document.getElementById('progressPctText').textContent = `${pct.toFixed(6)}% destruido`;
+
+        const precBtn = document.getElementById('precisionBtn');
+        precBtn.textContent = state.precisionOneDollar ? 'Golpe $1: ON' : 'Golpe $1: OFF';
+        precBtn.classList.toggle('active-buff', state.precisionOneDollar);
+
+        const candyBoostEl = document.getElementById('candyBoostText');
+        if (state.candyActiveLeft > 0) {
+          candyBoostEl.textContent = `🍬 Bastón activo: ${Math.ceil(state.candyActiveLeft)}s (+75% vel)`;
+          candyBoostEl.style.color = '#fda4af';
+        } else {
+          candyBoostEl.textContent = '';
+        }
+
+        const furiaBtn = document.getElementById('furiaBtn');
+        const furiaStatus = document.getElementById('furiaStatus');
+        if (state.furiaActiveLeft > 0) {
+          furiaStatus.textContent = `ACTIVA ${Math.ceil(state.furiaActiveLeft)}s`;
+          furiaBtn.textContent = `Furia x2 Activa (${Math.ceil(state.furiaActiveLeft)}s)`;
+          furiaBtn.className = 'ability-btn active-buff';
+          furiaBtn.disabled = true;
+        } else if (state.furiaCooldownLeft > 0) {
+          furiaStatus.textContent = `CD ${formatClock(state.furiaCooldownLeft)}`;
+          furiaBtn.textContent = `Recargando (${formatClock(state.furiaCooldownLeft)})`;
+          furiaBtn.className = 'ability-btn';
+          furiaBtn.disabled = true;
+        } else {
+          furiaStatus.textContent = 'Lista';
+          furiaBtn.textContent = 'Activar Furia x2 (15s · CD 5m)';
+          furiaBtn.className = 'ability-btn ready';
+          furiaBtn.disabled = false;
+        }
+
+        const tormentaBtn = document.getElementById('tormentaBtn');
+        const tormentaStatus = document.getElementById('tormentaStatus');
+        if (state.tormentaActiveLeft > 0) {
+          tormentaStatus.textContent = `ACTIVA ${Math.ceil(state.tormentaActiveLeft)}s`;
+          tormentaBtn.textContent = `Tormenta ${Math.ceil(state.tormentaActiveLeft)}s`;
+          tormentaBtn.className = 'ability-btn active-buff';
+          tormentaBtn.disabled = true;
+        } else if (state.tormentaCooldownLeft > 0) {
+          tormentaStatus.textContent = `CD ${formatClock(state.tormentaCooldownLeft)}`;
+          tormentaBtn.textContent = `CD ${formatClock(state.tormentaCooldownLeft)}`;
+          tormentaBtn.className = 'ability-btn';
+          tormentaBtn.disabled = true;
+        } else {
+          tormentaStatus.textContent = 'Lista';
+          tormentaBtn.textContent = 'Tormenta x3';
+          tormentaBtn.className = 'ability-btn ready';
+          tormentaBtn.disabled = false;
+        }
+
+        const track = TRACKS[state.trackIndex] || TRACKS[0];
+        if (track.isXmas) {
+          document.getElementById('candyCountText').textContent = String(state.candyCount);
+          document.getElementById('eatCandyBtn').disabled = state.candyCount <= 0;
+        }
+
+        const mBtn = document.getElementById('toggleMusicBtn');
+        mBtn.textContent = state.settings.musicOn ? 'ON' : 'OFF';
+        mBtn.className = `toggle-btn ${state.settings.musicOn ? 'on' : 'off'}`;
+
+        const vBtn = document.getElementById('toggleVoiceBtn');
+        vBtn.textContent = state.settings.voiceOn ? 'ON' : 'OFF';
+        vBtn.className = `toggle-btn ${state.settings.voiceOn ? 'on' : 'off'}`;
+
+        const msBtn = document.getElementById('toggleMoneySfxBtn');
+        msBtn.textContent = state.settings.moneySfxOn ? 'ON' : 'OFF';
+        msBtn.className = `toggle-btn ${state.settings.moneySfxOn ? 'on' : 'off'}`;
+
+        const gsBtn = document.getElementById('toggleGeneralSfxBtn');
+        gsBtn.textContent = state.settings.generalSfxOn ? 'ON' : 'OFF';
+        gsBtn.className = `toggle-btn ${state.settings.generalSfxOn ? 'on' : 'off'}`;
+      }
+
+      function saveState() {
+        try {
+          localStorage.setItem(SAVE_KEY, JSON.stringify(state));
+        } catch {}
+      }
+
+      const canvas = document.getElementById('gameCanvas');
+      const ctx = canvas.getContext('2d');
+      const cinemaCanvas = document.getElementById('cinemaCanvas');
+      const cctx = cinemaCanvas.getContext('2d');
+
+      const flyingBills = [];
+      const snowFlakes = [];
+      let shakeTime = 0;
+      let hitFlash = 0;
+
+      function initSnow() {
+        snowFlakes.length = 0;
+        for (let i = 0; i < 32; i++) {
+          snowFlakes.push({
+            x: Math.random(),
+            y: Math.random(),
+            size: Math.random() < 0.5 ? 2 : 3,
+            speedY: 0.06 + Math.random() * 0.08,
+            drift: (Math.random() - 0.5) * 0.03
+          });
+        }
+      }
+      initSnow();
+
+      function resizeCanvas() {
+        const stage = document.getElementById('canvasStage');
+        const rect = stage.getBoundingClientRect();
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        canvas.width = Math.max(120, Math.floor(rect.width * dpr));
+        canvas.height = Math.max(90, Math.floor(rect.height * dpr));
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      }
+
+      function resizeCinemaCanvas() {
+        const rect = cinemaCanvas.getBoundingClientRect();
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        cinemaCanvas.width = Math.max(180, Math.floor(rect.width * dpr));
+        cinemaCanvas.height = Math.max(60, Math.floor(rect.height * dpr));
+        cctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      }
+
+      function drawWatermarkPortrait(context, cx, cy, scale = 1, alpha = 0.24) {
+        context.save();
+        context.translate(cx, cy);
+        context.scale(scale, scale);
+        context.globalAlpha = alpha;
+
+        context.strokeStyle = '#14532d';
+        context.lineWidth = 1.5;
+        context.strokeRect(-26, -24, 52, 46);
+        context.fillStyle = '#166534';
+        context.fillRect(-10, 6, 20, 9);
+        context.fillStyle = '#15803d';
+        context.fillRect(-7, -11, 14, 15);
+        context.fillStyle = '#052e16';
+        context.fillRect(-8, -16, 16, 4);
+        context.fillRect(-8, -12, 5, 5);
+        context.fillRect(-3, -12, 6, 4);
+        context.fillRect(3, -12, 6, 6);
+        context.fillRect(7, -8, 4, 7);
+        context.fillRect(9, -3, 3, 6);
+        context.fillStyle = '#052e16';
+        context.fillRect(-3, -4, 2, 2);
+        context.fillRect(2, -4, 2, 2);
+        context.fillRect(-2, 1, 5, 1.5);
+        context.font = 'bold 7px "Press Start 2P", monospace';
+        context.textAlign = 'center';
+        context.fillStyle = '#052e16';
+        context.fillText('LEONEL CALIVAR', 0, 20);
+        context.restore();
+      }
+
+      function spawnBillBurst(pos, isCrit = false) {
+        const nowMs = performance.now();
+        if (nowMs - lastBurstTime < MIN_BURST_INTERVAL_MS && flyingBills.length > 8) return;
+        lastBurstTime = nowMs;
+
+        const rect = canvas.getBoundingClientRect();
+        const originX = pos ? pos.x : rect.width * 0.5;
+        const originY = pos ? pos.y : rect.height * 0.55;
+        const count = isCrit ? 4 : 2;
+
+        for (let i = 0; i < count; i++) {
+          if (flyingBills.length >= MAX_FLYING_BILLS) flyingBills.shift();
+          const angle = -Math.PI * 0.85 + Math.random() * Math.PI * 0.7;
+          const speed = 65 + Math.random() * 130;
+          flyingBills.push({
+            x: originX + (Math.random() - 0.5) * 20,
+            y: originY + (Math.random() - 0.5) * 14,
+            vx: Math.cos(angle) * speed,
+            vy: Math.sin(angle) * speed - 35,
+            rot: (Math.random() - 0.5) * 0.8,
+            vRot: (Math.random() - 0.5) * 4.5,
+            w: 40,
+            h: 22,
+            alpha: 1,
+            life: 0.6 + Math.random() * 0.25
+          });
+        }
+        shakeTime = Math.min(0.12, shakeTime + (isCrit ? 0.07 : 0.03));
+        hitFlash = isCrit ? 0.2 : 0.08;
+      }
+
+      function drawGameCanvas(dt) {
+        const rect = canvas.getBoundingClientRect();
+        const w = rect.width;
+        const h = rect.height;
+        if (w <= 0 || h <= 0) return;
+
+        ctx.save();
+        if (shakeTime > 0) {
+          shakeTime = Math.max(0, shakeTime - dt);
+          const mag = shakeTime * 22;
+          ctx.translate((Math.random() - 0.5) * mag, (Math.random() - 0.5) * mag);
+        }
+
+        ctx.fillStyle = '#0d1018';
+        ctx.fillRect(0, 0, w, h);
+
+        ctx.strokeStyle = 'rgba(255, 255, 255, 0.03)';
+        ctx.lineWidth = 1;
+        for (let gx = 0; gx < w; gx += 24) {
+          ctx.beginPath();
+          ctx.moveTo(gx, 0);
+          ctx.lineTo(gx, h);
+          ctx.stroke();
+        }
+        for (let gy = 0; gy < h; gy += 24) {
+          ctx.beginPath();
+          ctx.moveTo(0, gy);
+          ctx.lineTo(w, gy);
+          ctx.stroke();
+        }
+
+        const remainingRatio = Math.max(0, (TOTAL_MONEY - state.destroyed) / TOTAL_MONEY);
+        const cx = w * 0.5;
+        const baseY = h * 0.68;
+
+        if (remainingRatio > 0) {
+          const stackLayers = Math.max(2, Math.ceil(remainingRatio * 12));
+          const billW = Math.min(168, Math.max(98, w * 0.34));
+          const billH = Math.min(78, Math.max(48, h * 0.25));
+
+          for (let i = 0; i < stackLayers; i++) {
+            const offsetY = -i * 3;
+            const isTop = i === stackLayers - 1;
+            ctx.fillStyle = isTop ? '#22c55e' : '#15803d';
+            ctx.fillRect(cx - billW / 2, baseY + offsetY - billH / 2, billW, billH);
+            ctx.strokeStyle = isTop ? '#bbf7d0' : '#14532d';
+            ctx.lineWidth = 2;
+            ctx.strokeRect(cx - billW / 2, baseY + offsetY - billH / 2, billW, billH);
+
+            if (isTop) {
+              drawWatermarkPortrait(ctx, cx, baseY + offsetY - 2, 0.95, 0.34);
+              if (hitFlash > 0) {
+                hitFlash = Math.max(0, hitFlash - dt);
+                ctx.fillStyle = `rgba(255, 255, 255, ${hitFlash * 0.6})`;
+                ctx.fillRect(cx - billW / 2, baseY + offsetY - billH / 2, billW, billH);
+              }
+            }
+          }
+        } else {
+          ctx.font = '12px "Press Start 2P", monospace';
+          ctx.textAlign = 'center';
+          ctx.fillStyle = '#9ca3af';
+          ctx.fillText('SOLO QUEDAN CENIZAS', cx, h * 0.55);
+        }
+
+        for (let i = flyingBills.length - 1; i >= 0; i--) {
+          const b = flyingBills[i];
+          b.life -= dt;
+          b.x += b.vx * dt;
+          b.y += b.vy * dt;
+          b.vy += 320 * dt;
+          b.rot += b.vRot * dt;
+          b.alpha = Math.max(0, Math.min(1, b.life / 0.3));
+          if (b.life <= 0) {
+            flyingBills.splice(i, 1);
+            continue;
+          }
+          ctx.save();
+          ctx.globalAlpha = b.alpha;
+          ctx.translate(b.x, b.y);
+          ctx.rotate(b.rot);
+          ctx.fillStyle = '#16a34a';
+          ctx.fillRect(-b.w / 2, -b.h / 2, b.w, b.h);
+          ctx.strokeStyle = '#dcfce7';
+          ctx.lineWidth = 1.5;
+          ctx.strokeRect(-b.w / 2, -b.h / 2, b.w, b.h);
+          drawWatermarkPortrait(ctx, 0, 0, 0.34, 0.42);
+          ctx.restore();
+        }
+
+        const track = TRACKS[state.trackIndex] || TRACKS[0];
+        if (track.isXmas) {
+          ctx.fillStyle = 'rgba(248, 250, 252, 0.8)';
+          for (const flake of snowFlakes) {
+            flake.y += flake.speedY * dt;
+            flake.x += flake.drift * dt;
+            if (flake.y > 1) {
+              flake.y = -0.02;
+              flake.x = Math.random();
+            }
+            ctx.fillRect(flake.x * w, flake.y * h, flake.size, flake.size);
+          }
+        }
+        ctx.restore();
+      }
+
+      const SCENE_DURATION = 4.2;
+
+      function drawSceneOneFirstPersonOpenEyes(w, h, t) {
+        // Primera persona abriendo los ojos: habitación difusa -> enfoque de luz y techo clínico
+        cctx.fillStyle = '#07090f';
+        cctx.fillRect(0, 0, w, h);
+
+        // Luz cálida/blanca central que va ganando nitidez
+        const openRatio = Math.min(1, t / 2.8);
+        const viewW = w * (0.28 + openRatio * 0.68);
+        const viewH = h * (0.12 + openRatio * 0.78);
+        const vx = (w - viewW) * 0.5;
+        const vy = (h - viewH) * 0.5;
+
+        cctx.fillStyle = '#111b24';
+        cctx.fillRect(vx, vy, viewW, viewH);
+
+        // Lámpara y silueta borrosa del cuarto en primera persona
+        const blurJitter = (1 - openRatio) * 5;
+        cctx.fillStyle = `rgba(226, 232, 240, ${0.2 + openRatio * 0.65})`;
+        cctx.fillRect(w * 0.5 - 18 + Math.sin(t * 5) * blurJitter, vy + 10, 36, 8);
+        cctx.fillStyle = `rgba(56, 189, 248, ${0.15 + openRatio * 0.45})`;
+        cctx.fillRect(vx + 12, vy + viewH - 18, viewW - 24, 6);
+
+        // Párpados superiores e inferiores abriéndose
+        const lidHeight = Math.max(0, (h * 0.46) * (1 - openRatio));
+        if (lidHeight > 0.5) {
+          cctx.fillStyle = '#040508';
+          cctx.fillRect(0, 0, w, lidHeight);
+          cctx.fillRect(0, h - lidHeight, w, lidHeight);
+        }
+      }
+
+      function drawSceneTwoBillStreetAndPush(w, h, t) {
+        // Asfalto oscuro, millonario/billón, hija corriendo y empujón salvador
+        cctx.fillStyle = '#121522';
+        cctx.fillRect(0, 0, w, h);
+        cctx.fillStyle = '#1e2536';
+        cctx.fillRect(0, h - 18, w, 18);
+        cctx.fillStyle = '#fbbf24';
+        for (let x = 8; x < w - 12; x += 26) {
+          cctx.fillRect(x, h - 10, 12, 2);
+        }
+
+        // Billete en el centro de la calle
+        const billX = w * 0.52;
+        const billY = h - 25 + Math.sin(t * 7) * 2;
+        cctx.fillStyle = '#22c55e';
+        cctx.fillRect(billX - 13, billY - 6, 26, 12);
+        cctx.strokeStyle = '#dcfce7';
+        cctx.strokeRect(billX - 13, billY - 6, 26, 12);
+
+        // Fase inicial: hija corre hacia el billete; segunda mitad: padre la empuja a salvo
+        const pushPhase = t > 2.0 ? Math.min(1, (t - 2.0) / 1.5) : 0;
+        const runProg = Math.min(1, t / 2.0);
+        const girlX = 24 + runProg * (billX - 42) + pushPhase * 46;
+        const dadX = Math.max(14, girlX - 18 + pushPhase * 10);
+        const groundY = h - 30;
+
+        // Padre
+        cctx.fillStyle = '#60a5fa';
+        cctx.fillRect(dadX - 5, groundY + 3, 10, 13);
+        cctx.fillStyle = '#fde68a';
+        cctx.fillRect(dadX - 3, groundY - 3, 6, 6);
+
+        // Hija
+        cctx.fillStyle = '#f472b6';
+        cctx.fillRect(girlX - 4, groundY + 5, 8, 9);
+        cctx.fillStyle = '#fde68a';
+        cctx.fillRect(girlX - 3, groundY - 1, 6, 6);
+
+        // Destello de alerta vial
+        if (Math.sin(t * 10) > 0) {
+          cctx.fillStyle = '#ef4444';
+          cctx.fillRect(w * 0.78 - 5, 12, 10, 10);
+        }
+      }
+
+      function drawSceneThreeHospitalWake(w, h, t) {
+        // Habitación clara de hospital: monitor con pulso estable, cama y reencuentro con la hija
+        cctx.fillStyle = '#0f1e29';
+        cctx.fillRect(0, 0, w, h);
+        cctx.fillStyle = '#1b3140';
+        cctx.fillRect(0, h - 16, w, 16);
+
+        const monX = w * 0.22;
+        const monY = 12;
+        cctx.fillStyle = '#091016';
+        cctx.fillRect(monX - 22, monY, 44, 24);
+        cctx.strokeStyle = '#38bdf8';
+        cctx.strokeRect(monX - 22, monY, 44, 24);
+        cctx.strokeStyle = '#22c55e';
+        cctx.beginPath();
+        const sweep = (t * 32) % 34;
+        cctx.moveTo(monX - 17, monY + 13);
+        cctx.lineTo(monX - 5, monY + 13);
+        cctx.lineTo(monX - 1 + (sweep * 0.12), monY + 5);
+        cctx.lineTo(monX + 4, monY + 19);
+        cctx.lineTo(monX + 17, monY + 13);
+        cctx.stroke();
+
+        // Cama del hospital
+        const bedX = w * 0.56;
+        const bedY = h - 22;
+        cctx.fillStyle = '#f1f5f9';
+        cctx.fillRect(bedX - 36, bedY - 6, 72, 8);
+        cctx.fillStyle = '#38bdf8';
+        cctx.fillRect(bedX - 20, bedY - 9, 50, 6);
+
+        // Hija junto a la cama, a salvo
+        const kidX = bedX - 48;
+        const kidY = h - 30 + Math.sin(t * 4) * 1.5;
+        cctx.fillStyle = '#f472b6';
+        cctx.fillRect(kidX - 4, kidY + 5, 8, 9);
+        cctx.fillStyle = '#fde68a';
+        cctx.fillRect(kidX - 3, kidY - 1, 6, 6);
+
+        // Corazón / luz de alivio sobre la escena
+        cctx.fillStyle = '#fbbf24';
+        cctx.fillRect(kidX + 12, kidY - 8, 4, 4);
+        cctx.fillRect(kidX + 18, kidY - 8, 4, 4);
+        cctx.fillRect(kidX + 15, kidY - 4, 4, 4);
+      }
+
+      function drawCinemaAnimation(dt) {
+        if (!finaleOpen) return;
+        cinemaElapsed += dt;
+
+        const totalCinemaTime = CINEMA_SCENES.length * SCENE_DURATION;
+        if (cinemaElapsed >= totalCinemaTime && !creditsStarted) {
+          startCreditsPhase();
+        }
+
+        const sceneIdx = Math.min(CINEMA_SCENES.length - 1, Math.floor(cinemaElapsed / SCENE_DURATION));
+        if (sceneIdx !== lastSceneIdx) {
+          lastSceneIdx = sceneIdx;
+          triggerScene(sceneIdx);
+        }
+
+        const rect = cinemaCanvas.getBoundingClientRect();
+        const w = rect.width;
+        const h = rect.height;
+        if (w <= 0 || h <= 0) return;
+
+        cctx.clearRect(0, 0, w, h);
+        const localT = cinemaElapsed - sceneIdx * SCENE_DURATION;
+        if (sceneIdx === 0) drawSceneOneFirstPersonOpenEyes(w, h, localT);
+        else if (sceneIdx === 1) drawSceneTwoBillStreetAndPush(w, h, localT);
+        else drawSceneThreeHospitalWake(w, h, localT);
+      }
+
+      function drawIntroCandle() {
+        const c = document.getElementById('introCandleCanvas');
+        if (!c) return;
+        const cctx2 = c.getContext('2d');
+        cctx2.clearRect(0, 0, 32, 32);
+        cctx2.fillStyle = '#fbbf24';
+        cctx2.fillRect(14, 4, 4, 6);
+        cctx2.fillStyle = '#ff5a36';
+        cctx2.fillRect(15, 6, 2, 4);
+        cctx2.fillStyle = '#f3f4f6';
+        cctx2.fillRect(12, 12, 8, 15);
+        cctx2.fillStyle = '#cbd5e1';
+        cctx2.fillRect(18, 12, 2, 15);
+        cctx2.fillStyle = '#4b5563';
+        cctx2.fillRect(9, 27, 14, 3);
+      }
+
+      canvas.addEventListener('pointerdown', (e) => {
+        if (e.button !== undefined && e.button !== 0 && e.pointerType === 'mouse') return;
+        const nowMs = performance.now();
+        if (nowMs - lastPointerTriggerTime < 45) return;
+        lastPointerTriggerTime = nowMs;
+
+        ensureAudio();
+        const rect = canvas.getBoundingClientRect();
+        const x = e.clientX - rect.left;
+        const y = e.clientY - rect.top;
+        const isCrit = !state.precisionOneDollar && Math.random() < getCritChance();
+        const power = getClickPower() * (isCrit ? getCritMult() : 1);
+        destroyMoney(power, isCrit, { x, y }, true);
+        checkUnlockNotifications();
+        updateHud();
+      });
+
+      document.getElementById('precisionBtn').addEventListener('click', () => {
+        ensureAudio();
+        state.precisionOneDollar = !state.precisionOneDollar;
+        speakLine('MÁQUINA', state.precisionOneDollar ? 'Golpe de un dólar activado.' : 'Golpe de un dólar desactivado.', true);
+        saveState();
+        updateHud();
+      });
+
+      document.getElementById('furiaBtn').addEventListener('click', () => {
+        if (state.furiaActiveLeft > 0 || state.furiaCooldownLeft > 0) return;
+        ensureAudio();
+        state.furiaActiveLeft = FURIA_DURATION;
+        state.furiaCooldownLeft = FURIA_COOLDOWN;
+        playGeneralSfx('buff');
+        speakLine('AUDITOR', '¡Furia por dos activada!', true);
+        saveState();
+        updateHud();
+      });
+
+      document.getElementById('tormentaBtn').addEventListener('click', () => {
+        if (state.tormentaActiveLeft > 0 || state.tormentaCooldownLeft > 0) return;
+        ensureAudio();
+        state.tormentaActiveLeft = TORMENTA_DURATION;
+        state.tormentaCooldownLeft = TORMENTA_COOLDOWN;
+        playGeneralSfx('buff');
+        speakLine('MÁQUINA', 'Tormenta triple en el clic.', true);
+        saveState();
+        updateHud();
+      });
+
+      document.getElementById('eatCandyBtn').addEventListener('click', () => {
+        if (state.candyCount <= 0) return;
+        ensureAudio();
+        state.candyCount -= 1;
+        state.candyActiveLeft += CANDY_DURATION;
+        playGeneralSfx('candy');
+        saveState();
+        updateHud();
+      });
+
+      document.getElementById('unlockToast').addEventListener('click', (e) => {
+        if (e.target.id === 'closeToastBtn') return;
+        if (!currentToastToolId) return;
+        const tool = TOOL_DEFS.find(t => t.id === currentToastToolId);
+        if (!tool) return;
+        activeTab = 'tools';
+        activeTierFilter = String(tool.tier);
+        document.getElementById('tabToolsBtn').classList.add('active');
+        document.getElementById('tabUpgradesBtn').classList.remove('active');
+        document.querySelectorAll('.tier-btn').forEach(btn => {
+          btn.classList.toggle('active', btn.dataset.tier === activeTierFilter);
+        });
+        highlightedToolId = tool.id;
+        renderShop();
+        const cardEl = document.querySelector(`.item-card[data-tool-id="${tool.id}"]`);
+        if (cardEl) cardEl.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        if (highlightTimeout) clearTimeout(highlightTimeout);
+        highlightTimeout = setTimeout(() => {
+          highlightedToolId = null;
+          renderShop();
+        }, 1500);
+        document.getElementById('unlockToast').classList.remove('visible');
+      });
+
+      document.getElementById('closeToastBtn').addEventListener('click', (e) => {
+        e.stopPropagation();
+        document.getElementById('unlockToast').classList.remove('visible');
+      });
+
+      document.getElementById('tabToolsBtn').addEventListener('click', () => {
+        activeTab = 'tools';
+        document.getElementById('tabToolsBtn').classList.add('active');
+        document.getElementById('tabUpgradesBtn').classList.remove('active');
+        renderShop();
+      });
+
+      document.getElementById('tabUpgradesBtn').addEventListener('click', () => {
+        activeTab = 'upgrades';
+        document.getElementById('tabUpgradesBtn').classList.add('active');
+        document.getElementById('tabToolsBtn').classList.remove('active');
+        renderShop();
+      });
+
+      document.querySelectorAll('.tier-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          activeTierFilter = btn.dataset.tier;
+          document.querySelectorAll('.tier-btn').forEach(b => {
+            b.classList.toggle('active', b.dataset.tier === activeTierFilter);
+          });
+          renderShop();
+        });
+      });
+
+      function syncIntroText() {
+        document.getElementById('introStoryText').textContent = INTRO_LINES[introStep] || INTRO_LINES[0];
+        document.getElementById('introNextBtn').textContent =
+          introStep < INTRO_LINES.length - 1 ? 'Continuar ▶' : 'Empezar a destruir 🔥';
+      }
+
+      document.getElementById('introNextBtn').addEventListener('click', () => {
+        ensureAudio();
+        if (introStep < INTRO_LINES.length - 1) {
+          introStep++;
+          syncIntroText();
+        } else {
+          state.introDone = true;
+          saveState();
+          document.getElementById('introModal').classList.remove('open');
+        }
+      });
+
+      document.getElementById('introSkipBtn').addEventListener('click', () => {
+        ensureAudio();
+        state.introDone = true;
+        saveState();
+        document.getElementById('introModal').classList.remove('open');
+      });
+
+      document.getElementById('replayFinaleBtn').addEventListener('click', () => {
+        ensureAudio();
+        openFinaleSequence(true);
+      });
+
+      document.getElementById('closeFinaleBtn').addEventListener('click', () => {
+        closeFinaleSequence();
+      });
+
+      document.getElementById('newRoundFromFinaleBtn').addEventListener('click', () => {
+        closeFinaleSequence();
+        resetGame(true);
+      });
+
+      document.getElementById('openSettingsBtn').addEventListener('click', () => {
+        document.getElementById('settingsModal').classList.add('open');
+      });
+
+      document.getElementById('closeSettingsBtn').addEventListener('click', () => {
+        document.getElementById('settingsModal').classList.remove('open');
+      });
+
+      document.getElementById('testVoiceBtn').addEventListener('click', () => {
+        ensureAudio();
+        state.settings.voiceOn = true;
+        saveState();
+        updateHud();
+        speakLine('AUDITOR', 'Sistema de voz listo para la partida y el cierre.', true);
+      });
+
+      document.getElementById('toggleMusicBtn').addEventListener('click', () => {
+        ensureAudio();
+        state.settings.musicOn = !state.settings.musicOn;
+        if (state.settings.musicOn && finaleOpen) startDramaticMusic();
+        else if (!state.settings.musicOn) stopDramaticMusic();
+        saveState();
+        updateTrackLabel();
+        updateHud();
+      });
+
+      document.getElementById('toggleVoiceBtn').addEventListener('click', () => {
+        ensureAudio();
+        state.settings.voiceOn = !state.settings.voiceOn;
+        if (!state.settings.voiceOn && 'speechSynthesis' in window) window.speechSynthesis.cancel();
+        saveState();
+        updateHud();
+      });
+
+      document.getElementById('toggleMoneySfxBtn').addEventListener('click', () => {
+        ensureAudio();
+        state.settings.moneySfxOn = !state.settings.moneySfxOn;
+        saveState();
+        updateHud();
+      });
+
+      document.getElementById('toggleGeneralSfxBtn').addEventListener('click', () => {
+        ensureAudio();
+        state.settings.generalSfxOn = !state.settings.generalSfxOn;
+        saveState();
+        updateHud();
+      });
+
+      document.getElementById('openResetBtn').addEventListener('click', () => {
+        document.getElementById('resetModal').classList.add('open');
+      });
+
+      document.getElementById('cancelResetBtn').addEventListener('click', () => {
+        document.getElementById('resetModal').classList.remove('open');
+      });
+
+      function resetGame(keepIntroDone = true) {
+        const prevIntro = keepIntroDone ? state.introDone : false;
+        const prevSettings = { ...state.settings };
+        state = createDefaultState();
+        state.introDone = prevIntro;
+        state.settings = prevSettings;
+        notifiedUnlockIds.clear();
+        flyingBills.length = 0;
+        noteCursor = 0;
+        saveState();
+        startMusicLoop();
+        updateTrackLabel();
+        renderShop();
+        checkUnlockNotifications();
+        updateHud();
+      }
+
+      document.getElementById('confirmResetBtn').addEventListener('click', () => {
+        resetGame(true);
+        document.getElementById('resetModal').classList.remove('open');
+      });
+
+      let lastTime = performance.now();
+      let saveAccumulator = 0;
+      let dpsBurstAccumulator = 0;
+
+      function gameLoop(now) {
+        const dt = Math.min(0.1, Math.max(0, (now - lastTime) / 1000));
+        lastTime = now;
+
+        const dps = getDps();
+        if (dps > 0 && state.destroyed < TOTAL_MONEY) {
+          dpsBurstAccumulator += dt;
+          const shouldBurst = dpsBurstAccumulator >= 0.45;
+          if (shouldBurst) dpsBurstAccumulator = 0;
+          destroyMoney(dps * dt, false, null, shouldBurst);
+        }
+
+        if (state.furiaActiveLeft > 0) state.furiaActiveLeft = Math.max(0, state.furiaActiveLeft - dt);
+        if (state.furiaCooldownLeft > 0) state.furiaCooldownLeft = Math.max(0, state.furiaCooldownLeft - dt);
+        if (state.tormentaActiveLeft > 0) state.tormentaActiveLeft = Math.max(0, state.tormentaActiveLeft - dt);
+        if (state.tormentaCooldownLeft > 0) state.tormentaCooldownLeft = Math.max(0, state.tormentaCooldownLeft - dt);
+        if (state.candyActiveLeft > 0) state.candyActiveLeft = Math.max(0, state.candyActiveLeft - dt);
+
+        const track = TRACKS[state.trackIndex] || TRACKS[0];
+        if (track.isXmas) {
+          state.candySpawnTimer += dt;
+          if (state.candySpawnTimer >= 18) {
+            state.candySpawnTimer = 0;
+            state.candyCount += 1;
+            playGeneralSfx('candy');
+          }
+        }
+
+        checkUnlockNotifications();
+        updateHud();
+        drawGameCanvas(dt);
+        drawCinemaAnimation(dt);
+
+        saveAccumulator += dt;
+        if (saveAccumulator >= 3.0) {
+          saveAccumulator = 0;
+          saveState();
+          renderShop();
+        }
+
+        requestAnimationFrame(gameLoop);
+      }
+
+      window.addEventListener('resize', () => {
+        resizeCanvas();
+        if (finaleOpen) resizeCinemaCanvas();
+      });
+      window.addEventListener('orientationchange', () => setTimeout(() => {
+        resizeCanvas();
+        if (finaleOpen) resizeCinemaCanvas();
+      }, 120));
+
+      drawIntroCandle();
+      syncIntroText();
+      if (state.introDone) {
+        document.getElementById('introModal').classList.remove('open');
+      }
+      resizeCanvas();
+      startMusicLoop();
+      updateTrackLabel();
+      renderShop();
+      checkUnlockNotifications();
+      updateHud();
+      requestAnimationFrame(gameLoop);
+    })();
+  </script>
+</body>
+</html>
